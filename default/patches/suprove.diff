@@ -1,8 +1,63 @@
 diff --git a/abc-zz/ZZ/Bip/Main_bip.cc b/abc-zz/ZZ/Bip/Main_bip.cc
-index 9b2c350..f6ddc84 100644
+index 9b2c350..87ebdfd 100644
 --- a/abc-zz/ZZ/Bip/Main_bip.cc
 +++ b/abc-zz/ZZ/Bip/Main_bip.cc
-@@ -1097,7 +1097,7 @@ int main(int argc, char** argv)
+@@ -38,6 +38,45 @@
+ #include "SemAbs.hh"
+ #include "BestBwd.hh"
+ #include "Saber.hh"
++
++#if defined(__APPLE__)
++#include <errno.h>
++#include <pthread.h>
++#include <signal.h>
++#include <sys/event.h>
++#include <unistd.h>
++
++// macOS has no PR_SET_PDEATHSIG; watch the parent with kqueue instead.
++static void* parentDeathMonitor(void* arg)
++{
++    pid_t ppid = (pid_t)(intptr_t)arg;
++    int kq = kqueue();
++    if (kq >= 0){
++        struct kevent change;
++        EV_SET(&change, ppid, EVFILT_PROC, EV_ADD, NOTE_EXIT, 0, NULL);
++        struct kevent event;
++        int ret;
++        do ret = kevent(kq, &change, 1, &event, 1, NULL);
++        while (ret == -1 && errno == EINTR);
++        // ret == -1 with ESRCH means parent is already gone
++    }
++    kill(getpid(), SIGINT);
++    return NULL;
++}
++
++static void killOnParentDeath()
++{
++    pid_t ppid = getppid();
++    if (ppid == 1)
++        exit(1);
++    pthread_t thr;
++    if (pthread_create(&thr, NULL, parentDeathMonitor, (void*)(intptr_t)ppid) == 0)
++        pthread_detach(thr);
++    // We may have missed the parent's exit before kevent was registered:
++    if (getppid() == 1)
++        exit(1);
++}
++#endif
+ #include "AbsBmc.hh"
+ #include "Live.hh"
+ #include "LtlCheck.hh"
+@@ -831,6 +870,8 @@ int main(int argc, char** argv)
+         // We may have already missed this signal, so check if the process has been adopted by INIT:
+         if(getppid() == 1)
+             exit(1);
++      #elif defined(__APPLE__)
++        killOnParentDeath();
+       #endif
+     }
+ 
+@@ -1097,7 +1138,7 @@ int main(int argc, char** argv)
      bool   old_sif    = cli.get("old-sif").bool_val;
  
      if (!cli.get("fpu").bool_val){

@@ -196,7 +196,7 @@ Target(
 SourceLocation(
 	name = 'suprove',
 	vcs = 'git',
-	location = 'https://github.com/sterin/super-prove-build',
+	location = 'https://github.com/super-prove-py3/super-prove-build',
 	revision = 'origin/master',
 	license_file = 'pywrapper/LICENSE',
 )
@@ -204,10 +204,10 @@ SourceLocation(
 Target(
 	name = 'suprove',
 	sources = [ 'suprove' ],
-	dependencies = [ 'python2' ],
-	resources = [ 'python2' ],
+	dependencies = [ 'python3', 'python3-native' ],
+	resources = [ 'python3' ],
 	patches = [ 'suprove.diff' ],
-	arch = [ 'linux-x64', 'linux-arm64' ],
+	arch = [ 'linux-x64', 'linux-arm64', 'darwin-x64', 'darwin-arm64' ],
 )
 
 # yices

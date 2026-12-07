@@ -25,7 +25,7 @@ preload_tools=(
 for bindir in bin py3bin super_prove/bin share/verilator/bin lib/ivl; do
     for binfile in $(file -h $bindir/* | grep Mach-O | grep executable | cut -f1 -d:); do
         rel_path=$(realpath --relative-to=$bindir .)
-        dylibbundler -of -b -x $binfile -p @executable_path/$rel_path/lib -d lib
+        dylibbundler -of -b -x $binfile -p @executable_path/../lib -d lib
 
         mv $binfile libexec
         is_using_fonts=false
