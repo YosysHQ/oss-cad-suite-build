@@ -18,20 +18,18 @@ from pathlib import Path
 
 sources = dict()
 targets = dict()
-architectures = [ 'linux-x64', 'darwin-x64', 'windows-x64', 'linux-arm64', 'darwin-arm64']
+architectures = [ 'linux-x64', 'windows-x64', 'linux-arm64', 'darwin-arm64']
 arch_chain = dict({
 	'linux-x64' : None, 
-	'darwin-x64' : 'linux-x64', 
+	'darwin-arm64' : 'linux-x64', 
 	'windows-x64' : 'linux-x64', 
 	'linux-arm64' : 'windows-x64', 
-	'darwin-arm64' : 'darwin-x64',
 })
 
 cargo_target = dict({
 	'linux-x64' : 'x86_64-unknown-linux-gnu', 
 	'linux-arm64' : 'aarch64-unknown-linux-gnu', 
 	'windows-x64' : 'x86_64-pc-windows-gnu', 
-	'darwin-x64' : 'x86_64-apple-darwin', 
 	'darwin-arm64' : 'aarch64-apple-darwin',
 })
 
@@ -394,7 +392,7 @@ def executeBuild(target, arch, prefix, build_dir, output_dir, nproc, pack_source
 	if (arch == 'windows-x64'):
 		env['EXE'] = '.exe'
 		env['SHARED_EXT'] = '.dll'
-	if (arch == 'darwin-x64') or (arch == 'darwin-arm64'):
+	if (arch == 'darwin-arm64'):
 		env['SHARED_EXT'] = '.dylib'
 	env['LC_ALL'] = 'C.UTF-8'
 	env['INSTALL_PREFIX'] = prefix

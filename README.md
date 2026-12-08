@@ -1,7 +1,6 @@
 # OSS CAD Suite
 
 [![linux-x64](https://github.com/YosysHQ/oss-cad-suite-build/actions/workflows/linux-x64.yml/badge.svg)](https://github.com/YosysHQ/oss-cad-suite-build/releases/latest)
-[![darwin-x64](https://github.com/YosysHQ/oss-cad-suite-build/actions/workflows/darwin-x64.yml/badge.svg)](https://github.com/YosysHQ/oss-cad-suite-build/releases/latest)
 [![windows-x64](https://github.com/YosysHQ/oss-cad-suite-build/actions/workflows/windows-x64.yml/badge.svg)](https://github.com/YosysHQ/oss-cad-suite-build/releases/latest)
 
 [![linux-arm64](https://github.com/YosysHQ/oss-cad-suite-build/actions/workflows/linux-arm64.yml/badge.svg)](https://github.com/YosysHQ/oss-cad-suite-build/releases/latest)
@@ -14,7 +13,7 @@
 >Release before changes is [here](https://github.com/YosysHQ/oss-cad-suite-build/releases/tag/2026-07-27) in case you need fast solution.
 
 > [!IMPORTANT]  
-> Since Apple is done with support of Intel based machines, we will stop delivering **darwin-x64** soon.
+> Since Apple is done with support of Intel based machines, we have stop delivering **darwin-x64**.
 
 > [!TIP]
 > For best experience on Windows use WSL and linux-x64 version on it.
@@ -145,9 +144,6 @@ python3 litex_setup.py install
 ### linux-x64
 Any personal Linux based computer should just work; no additional packages need to be installed on the system to make OSS CAD Suite work.
 Distributed libraries are based on Ubuntu 26.04, but everything is packaged in such a way so it can be used on any Linux distribution.
-
-### darwin-x64
-Any macOS 13.00 or later with Intel CPU should use this distribution package.
 
 ### darwin-arm64
 Any macOS 13.00 or later with M1/M2/M4 CPU should use this distribution package.
