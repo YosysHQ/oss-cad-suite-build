@@ -52,7 +52,7 @@ Contact us at contact@yosyshq.com to arrange a free evaluation license.
  * [avy](https://bitbucket.org/arieg/extavy) Interpolating Property Directed Reachability tool
  * [Boolector](https://github.com/Boolector/boolector) SMT solver and BTOR model checker
  * [Yices 2](https://github.com/SRI-CSL/yices2) SMT solver
- * [Super prove](https://github.com/sterin/super-prove-build) ABC-based AIGER hardware model checker (linux-x64 platform only)
+ * [Super prove](https://github.com/super-prove-py3/super-prove-build) ABC-based AIGER hardware model checker (linux/darwin platform only)
  * [Pono](https://github.com/upscale-project/pono) an SMT-based model checker built on [smt-switch](https://github.com/makaimann/smt-switch)
  * [Z3](https://github.com/Z3Prover/z3) SMT solver
  * [Bitwuzla](https://github.com/bitwuzla/bitwuzla) SMT solver
@@ -83,7 +83,6 @@ Contact us at contact@yosyshq.com to arrange a free evaluation license.
    
 ### Support libraries
  * [Python 3](https://github.com/python/cpython) language interpreter is provided in all supported platforms.
- * [Python 2](https://github.com/python/cpython) language interpreter is provided in Linux platforms in form of library only.
  * [Ubuntu 26.04](https://ubuntu.com/) distribution development packages are used and shared libraries used are provided in package.
  * [macports](https://www.macports.org/) distribution system for macOS is used to obtain all libraries used, and they are provided in package.
  * [MinGW](https://sourceforge.net/projects/mingw) Minimalist GNU for Windows library packages from Fedora 43 are used in compilation and provided in package.
