@@ -40,14 +40,6 @@ Target(
 )
 
 Target(
-	name = 'nextpnr-machxo2',
-	sources = [ 'nextpnr' ],
-	dependencies = [ 'python3', 'nextpnr-bba', 'prjtrellis-bba', 'python3-native'],
-	resources = [ 'python3' ],
-	package = 'ecp5', # using same prjtrellis base
-)
-
-Target(
 	name = 'nextpnr-nexus',
 	sources = [ 'nextpnr' ],
 	dependencies = [ 'python3', 'nextpnr-bba', 'prjoxide-bba', 'python3-native'],
@@ -65,7 +57,7 @@ Target(
 Target(
 	name = 'nextpnr-himbaechel',
 	sources = [ 'nextpnr' ],
-	dependencies = [ 'python3', 'nextpnr-bba', 'apicula-bba', 'gatemate-bba', 'python3-native'],
+	dependencies = [ 'python3', 'nextpnr-bba', 'apicula-bba', 'gatemate-bba', 'prjtrellis-bba', 'python3-native'],
 	patches = [ 'python3_package.sh' ],
 	resources = [ 'python3' ],
 )
@@ -164,7 +156,7 @@ Target(
 Target(
 	name = 'prjtrellis-bba',
 	sources = [ 'prjtrellis', 'nextpnr' ],
-	gitrev = [ ('nextpnr', 'ecp5'), ('nextpnr', 'machxo2') ],
+	gitrev = [ ('nextpnr', 'ecp5'), ('nextpnr', 'himbaechel') ],
 	build_native = True,
 )
 

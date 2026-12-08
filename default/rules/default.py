@@ -14,7 +14,6 @@ Target(
         'nextpnr-generic',
         'nextpnr-ice40',
         'nextpnr-ecp5',
-        'nextpnr-machxo2',
         'nextpnr-nexus',
         'nextpnr-himbaechel',
         'icestorm',

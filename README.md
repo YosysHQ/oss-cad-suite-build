@@ -59,7 +59,7 @@ Contact us at contact@yosyshq.com to arrange a free evaluation license.
  * [rIC3](https://github.com/gipsyh/rIC3) SMT solver
 
 ### PnR (Place and Route)
- * [nextpnr](https://github.com/YosysHQ/nextpnr) a portable FPGA place and route tool (generic, ice40, ecp5, machxo2, nexus, gowin)
+ * [nextpnr](https://github.com/YosysHQ/nextpnr) a portable FPGA place and route tool (generic, ice40, ecp5, nexus, himbaechel: gowin, gatemate, machxo2)
  * [Project IceStorm](https://github.com/YosysHQ/icestorm) tools for working with Lattice ICE40 bitstreams
  * [Project Trellis](https://github.com/YosysHQ/prjtrellis) tools for working with Lattice ECP5 bitstreams
  * [Project Oxide](https://github.com/gatecat/prjoxide) tools for working with Lattice Nexus bitstreams
