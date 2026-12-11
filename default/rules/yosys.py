@@ -48,6 +48,18 @@ SourceLocation(
 )
 
 SourceLocation(
+	name = 'yosys-checkrtl-plugin',
+	vcs = 'git',
+	location = 'https://github.com/chipsalliance/uhdm2rtlil',
+	revision = '9ab680c4005154e3f714a9aacefc8e11ba7ba1ce',
+	license_file = 'LICENSE',
+	no_submodules = True,
+	sublicenses = {
+		'checkrtl models': 'src/plugins/checkrtl/LICENSE.models',
+	}
+)
+
+SourceLocation(
 	name = 'graphviz',
 	vcs = 'git',
 	location = 'https://gitlab.com/graphviz/graphviz',
@@ -74,6 +86,14 @@ Target(
 	sources = [ 'yosys-slang-plugin' ],
 	dependencies = [ 'yosys' ],
     critical = True,
+)
+
+Target(
+	name = 'yosys-checkrtl-plugin',
+	sources = [ 'yosys-checkrtl-plugin' ],
+	dependencies = [ 'yosys' ],
+	arch = [ 'linux-x64' ],
+	critical = True,
 )
 
 SourceLocation(
