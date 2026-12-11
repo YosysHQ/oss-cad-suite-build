@@ -42,6 +42,7 @@ Contact us at contact@yosyshq.com to arrange a free evaluation license.
 ### Plugins
  * [GHDL plugin](https://github.com/ghdl/ghdl-yosys-plugin) VHDL synthesis based on GHDL (linux-x64 and darwin-arm64 platforms only)
  * [Slang plugin](https://github.com/povik/yosys-slang) SystemVerilog synthesis based on Slang
+ * [checkrtl](https://github.com/chipsalliance/uhdm2rtlil/tree/main/src/plugins/checkrtl) clock- and reset-domain crossing checks (linux-x64 only)
 
 ### Formal Tools
  * [sby (formerly SymbiYosys)](https://github.com/YosysHQ/sby) a front-end driver program for Yosys-based formal hardware verification flows.
