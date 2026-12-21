@@ -207,7 +207,7 @@ Target(
 	dependencies = [ 'python3', 'python3-native' ],
 	resources = [ 'python3' ],
 	patches = [ 'suprove.diff' ],
-	arch = [ 'linux-x64', 'linux-arm64', 'darwin-x64', 'darwin-arm64' ],
+	arch = [ 'linux-x64', 'linux-arm64', 'darwin-arm64' ],
 )
 
 # yices
@@ -270,7 +270,7 @@ Target(
 	name = 'aiger',
 	sources = [ 'lingeling', 'aiger' ],
 	dependencies = [ 'picosat' ],
-	arch = [ 'linux-x64', 'linux-arm64', 'darwin-x64', 'darwin-arm64' ],
+	arch = [ 'linux-x64', 'linux-arm64', 'darwin-arm64' ],
 )
 
 SourceLocation(
@@ -284,5 +284,5 @@ SourceLocation(
 Target(
 	name = 'ric3',
 	sources = [ 'ric3' ],
-    arch = [ 'linux-x64', 'linux-arm64', 'darwin-x64', 'darwin-arm64' ],
+    arch = [ 'linux-x64', 'linux-arm64', 'darwin-arm64' ],
 )
