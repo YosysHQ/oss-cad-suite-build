@@ -53,18 +53,6 @@ if [ ${ARCH} == 'linux-arm64' ]; then
     export GNATMAKE=${CROSS_NAME}-gnatmake
     param=--with-llvm-config='llvm-config'
     LDFLAGS=-L/usr/lib/${CROSS_NAME}
-elif [ ${ARCH} == 'darwin-x64' ]; then
-    GHDL_RELEASE_JSON=$(curl -fsSL "${GHDL_NIGHTLY_API}")
-    GHDL_DARWIN_ASSET=$(get_release_asset_name '^ghdl-llvm-.*-macos[0-9]+-x86_64\.tar\.gz$')
-    if [ -z "${GHDL_DARWIN_ASSET}" ]; then
-        echo "No darwin-x64 LLVM artifact found in GHDL nightly release" >&2
-        exit 1
-    fi
-    wget "https://github.com/ghdl/ghdl/releases/download/nightly/${GHDL_DARWIN_ASSET}"
-    mkdir -p ${OUTPUT_DIR}${INSTALL_PREFIX}
-    tar xvfz "${GHDL_DARWIN_ASSET}" -C ${OUTPUT_DIR}${INSTALL_PREFIX} --strip-components=1
-    configure_darwin_ghdl_libs "${OUTPUT_DIR}${INSTALL_PREFIX}/lib"
-    exit 0
 elif [ ${ARCH} == 'darwin-arm64' ]; then
     GHDL_RELEASE_JSON=$(curl -fsSL "${GHDL_NIGHTLY_API}")
     GHDL_DARWIN_ASSET=$(get_release_asset_name '^ghdl-llvm-.*-macos14-aarch64\.tar\.gz$')

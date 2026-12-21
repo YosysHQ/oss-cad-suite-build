@@ -5,7 +5,7 @@ cp -rf ${BUILD_DIR}/apicula-bba/bba-files/* bba-files/.
 cp -rf ${BUILD_DIR}/gatemate-bba/bba-files/* bba-files/.
 cp -rf ${BUILD_DIR}/prjtrellis-bba/bba-files/himbaechel bba-files/.
 build_gui="OFF"
-if [ ${ARCH} == 'linux-x64' ] || [ ${ARCH} == 'windows-x64' ] || [ ${ARCH} == 'darwin-x64' ] || [ ${ARCH} == 'darwin-arm64' ]; then
+if [ ${ARCH} == 'linux-x64' ] || [ ${ARCH} == 'windows-x64' ] || [ ${ARCH} == 'darwin-arm64' ]; then
       build_gui="ON"
 fi
 cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=${INSTALL_PREFIX} -DCMAKE_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE} \

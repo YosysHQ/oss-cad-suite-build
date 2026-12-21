@@ -48,24 +48,6 @@ needs_exe_wrapper = true
 EOF
 fi
 
-if [ ${ARCH} == 'darwin-x64' ]; then
-    rustup target add x86_64-apple-darwin
-    arch_gen=--arm64
-    cat > x86_64-linux-aarch64.txt <<'EOF'
-[binaries]
-pkg-config = 'x86_64-apple-darwin25.5-pkg-config'
-
-[host_machine]
-system = 'darwin'
-cpu_family = 'x86_64'
-cpu = 'x86_64'
-endian = 'little'
-
-[properties]
-needs_exe_wrapper = true
-EOF
-fi
-
 if [ ${ARCH} == 'linux-arm64' ]; then
     rustup target add aarch64-unknown-linux-gnu
     arch_gen=--arm64

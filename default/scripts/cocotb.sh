@@ -1,8 +1,6 @@
 source ${PATCHES_DIR}/python3_package.sh
 python3_package_setup
-if [ ${ARCH} == 'darwin-x64' ]; then
-    sed -i -re "s,sys.platform == \"darwin\",sysconfig.get_platform() == \"darwin-x64\",g" cocotb/cocotb_build_libs.py
-elif [ ${ARCH} == 'darwin-arm64' ]; then
+if [ ${ARCH} == 'darwin-arm64' ]; then
     sed -i -re "s,sys.platform == \"darwin\",sysconfig.get_platform() == \"darwin-aarch64\",g" cocotb/cocotb_build_libs.py
 fi
 pushd cocotb
