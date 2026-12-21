@@ -20,25 +20,3 @@ Target(
 	sources = [ 'python3' ],
 	build_native = True,
 )
-
-SourceLocation(
-	name = 'python2',
-	vcs = 'git',
-	location = 'https://github.com/python/cpython',
-	revision = 'tags/v2.7.18',
-	license_file = 'LICENSE',
-)
-
-Target(
-	name = 'python2',
-	sources = [ 'python2' ],
-	dependencies = [ 'python2-native' ],
-	patches = [ 'python27.diff'],
-)
-
-Target(
-	name = 'python2-native',
-	sources = [ 'python2' ],
-	patches = [ 'python27.diff'],
-	build_native = True,
-)
