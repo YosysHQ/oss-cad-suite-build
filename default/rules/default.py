@@ -11,6 +11,7 @@ Target(
         'ghdl',
         'ghdl-yosys-plugin',
         'yosys-slang-plugin',
+        'yosys-checkrtl-plugin',
         'nextpnr-generic',
         'nextpnr-ice40',
         'nextpnr-ecp5',
