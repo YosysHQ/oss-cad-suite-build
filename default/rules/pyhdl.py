@@ -20,7 +20,7 @@ SourceLocation(
 SourceLocation(
 	name = 'migen',
 	vcs = 'git',
-	location = 'https://github.com/m-labs/migen',
+	location = 'https://git.m-labs.hk/M-Labs/migen',
 	revision = 'origin/master',
 	license_file = 'LICENSE',
 )
